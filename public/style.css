@@ -1,7 +1,21 @@
 body {
+  display: flex;
   font-family: sans-serif;
-  color: #666;
-  background-color: #f1f1f1;
+  color: #666666;
+  background-color: #6fff00;
   font-size: x-large;
   margin: 1em;
+}
+
+article {
+  background-color: #ff0606;
+  width: max-content;
+  height: min-content;
+  padding: 10px;
+  margin: 10px;
+}
+article * {
+  color:white;
+  margin-top: 0px;
+  margin-bottom: 0px;
 }

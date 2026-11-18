@@ -1,1 +1,12 @@
-<img src="/img/glhf.png">
+<%# <img src="/img/glhf.png"> %>
+
+<h2>Todo</h2>
+<%@todos.each do |todo|%>
+    <article>
+        <h5><%=todo["c_name"]%> </h5>
+        <h3><%= todo["name"]%></h3> 
+        <h6>by <%=todo["creator_name"]%></h6>
+        <h4><%= todo["desc"]%></h4>
+        <form action="/418" method="get"><input type="submit" value="Complete"></form>
+    </article>
+<%end%>
