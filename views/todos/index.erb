@@ -1,12 +1,34 @@
 <%# <img src="/img/glhf.png"> %>
 
-<h2>Todo</h2>
-<%@todos.each do |todo|%>
-    <article>
-        <h5><%=todo["c_name"]%> </h5>
-        <h3><%= todo["name"]%></h3> 
-        <h6>by <%=todo["creator_name"]%></h6>
-        <h4><%= todo["desc"]%></h4>
-        <form action="/418" method="get"><input type="submit" value="Complete"></form>
-    </article>
-<%end%>
+<article id="todos">
+    <h2>Todo's:</h2>
+
+    <%@todos.each do |todo|%>
+        <article class="todo">
+            <h5><%=todo["c_name"]%> </h5>
+            <h3><%= todo["name"]%></h3> 
+            <h6>by <%=todo["creator_name"]%></h6>
+            <h4><%= todo["desc"]%></h4>
+            <form action="/418" method="get"><input type="submit" value="Complete"></form>
+        </article>
+    <%end%>
+</article>
+
+<article id="menu">
+    <h2>Skapa en ny todo!</h2>
+    <form action="/418" method="get">
+    <select name="kategori" id="cata">
+        <option value="<%=%>">Volvo</option>
+    </select>
+        <%# <input type="select" value="Buy a gripen!"> %>
+    <h5><%=todo["c_name"]%> </h5>
+
+    <label>Todo's Name</label>
+    <br>
+    <input type="input" value="Buy a gripen!">
+    <br>
+    <h5>by <%=@user["name"]%></h5>
+    <br>
+    <input type="input" value="Buy a gripen!">
+    </form>
+</article>

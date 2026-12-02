@@ -1,20 +1,43 @@
 body {
-  display: flex;
+  display: grid;
+  grid-template-rows: 80% 1fr;
+  grid-template-areas: "todos menu";
   font-family: sans-serif;
   color: #666666;
   background-color: #6fff00;
   font-size: x-large;
   margin: 1em;
+  gap: 20px;
 }
 
-article {
+#menu {
+  grid-area: menu;
+  background-color: #858585a4;
+  padding:20px;
+} 
+#todos {
+  grid-area: todos;
+  display: flex;
+  flex-direction: column;
+  /* width: min-content; */
+  height: min-content;
+  /* width: min-content; */
+  background-color: #01120341;
+  /* color: rgb(0, 0, 0); */
+  /* height: ; */
+  /* width: 100%; */
+  padding:20px;
+  gap: 10px;
+}
+
+.todo {
   background-color: #ff0606;
   width: max-content;
   height: min-content;
   padding: 10px;
-  margin: 10px;
+  /* margin: 10px; */
 }
-article * {
+.todo * {
   color:white;
   margin-top: 0px;
   margin-bottom: 0px;
