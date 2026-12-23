@@ -1,12 +1,12 @@
 <%if @todo == nil%>
-<h2>This todo is either not created or you might not have access to it</h2>
+<h2>This todo is either not created or you might not have permission to view it</h2>
 <%else%>
 <article class="todo">
     <h5><%=@todo["c_name"]%> </h5>
     <h3><%=@todo["name"]%></h3> 
     <h6>by <%=@todo["creator_name"]%></h6>
     <h4><%= @todo["desc"]%></h4>
-    <form action="/418" method="get"><input type="submit" value="Complete"></form>
+    <form action="/todos/<%=@todo["id"]%>/finish" method="post"><input type="submit" value="Klar"></form>
 </article>
 <%end%>
 

@@ -1,44 +1,92 @@
 body {
   display: grid;
-  grid-template-rows: 80% 1fr;
-  grid-template-areas: "todos menu";
+  grid-template-rows: 100px 1fr;
+  grid-template-columns: 65vw 1fr;
+  grid-template-areas: 
+  "nv nv"
+  "main menu";
   font-family: sans-serif;
   color: #666666;
   background-color: #6fff00;
   font-size: x-large;
-  margin: 1em;
+  margin: 0px;
+  padding: 0px;
   gap: 20px;
 }
 
+nav {
+  grid-area: nv;
+  height: 100%;
+  width: 100%;
+  background-color: #0b949da4;
+  margin: 0px;
+}
 #menu {
   grid-area: menu;
+  /* width: 400px; */
   background-color: #858585a4;
   padding:20px;
-} 
-#todos {
-  grid-area: todos;
-  display: flex;
-  flex-direction: column;
-  /* width: min-content; */
+  border-radius: 20px;
+  margin-right: 20px;
   height: min-content;
-  /* width: min-content; */
+} 
+
+input {
+  color:black;
+}
+main {
   background-color: #01120341;
+  grid-area: main;
+  padding:20px;
+  border-radius: 20px;
+  margin-left: 20px;
+  /* gap: 10px; */
+
+}
+.klara {
+  opacity: 60%;
+}
+.todos {
+  /* grid-area: todos; */
+  display: flex;
+  flex-direction: row;
+  flex-wrap:wrap;
+  width: 100%;
+  height: min-content;
+  padding:20px;
+  gap: 10px;
+
+  /* width: min-content; */
+  
   /* color: rgb(0, 0, 0); */
   /* height: ; */
   /* width: 100%; */
-  padding:20px;
-  gap: 10px;
+
 }
 
 .todo {
   background-color: #ff0606;
-  width: max-content;
+  width: 250px;
   height: min-content;
   padding: 10px;
+   margin-top: 0px;
+  margin-bottom: 0px;
   /* margin: 10px; */
 }
 .todo * {
-  color:white;
   margin-top: 0px;
   margin-bottom: 0px;
+}
+.buttons * {
+  display: inline;
+}
+.todo h6,h5,h4,h3,h2,h1,p,a {
+  color:white;
+}
+#selected {
+  width: max-content;
+  height: max-content;
+  background-color: red;
+  padding: 20px;
+  border-radius: 20px;
 }

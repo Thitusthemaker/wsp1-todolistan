@@ -1,0 +1,51 @@
+<%if @user == nil%>
+<h2>Login to check your profile <a href="/login">Login here</a></h2>
+<%else%>
+<main>
+    <h2>Mina todos:</h2>
+    <% @sortedtodos.keys.each do |catagory| %>
+        <%if catagory == "Avklarade"%>
+            <%next%>
+        <%end%>
+        <h3><%=catagory%></h3>
+        <article class="todos">
+            <% @sortedtodos[catagory].each do |todo|%>
+                <article class="todo">
+                    <h5><a href="/todos/<%=todo["id"]%>" ><%= todo["c_name"]%></a></h5>
+                    <h3><%= todo["name"]%></h3> 
+                    <h6>by <%=todo["creator_name"]%></h6>
+                    <h4><%= todo["desc"]%></h4>
+                    <aside class="buttons">
+                    <form action="/todos/<%=todo["id"]%>/finish" method="post"><input type="submit" value="Färdig!"></form>
+                    <form action="/todos/<%=todo["id"]%>/delete" method="post"><input type="submit" value="Radera"></form>
+                    <form action="/todos/<%=todo["id"]%>/edit" method="get"><input type="submit" value="Ändra"></form>
+                    <form action="/todos/<%=todo["id"]%>" method="get"><input type="submit" value="Visa"></form>
+                    </aside>
+                </article>
+            <%end%>
+        </article>
+    <%end%>
+    <h3>Avklarade todos</h3>
+        <article id="done" class="todos klara">
+            <% @done.each do |todo|%>
+                <article class="todo">
+                    <h5><a href="/todos/<%=todo["id"]%>" ><%= todo["c_name"]%></a></h5>
+                    <h3><%= todo["name"]%></h3> 
+                    <h6>by <%=todo["creator_name"]%></h6>
+                    <h4><%= todo["desc"]%></h4>
+                    <aside class="buttons">
+                    <form action="/todos/<%=todo["id"]%>/unfinish" method="post"><input type="submit" value="Ofärdig?"></form>
+                    <form action="/todos/<%=todo["id"]%>/delete" method="post"><input type="submit" value="Radera"></form>
+                    <form action="/todos/<%=todo["id"]%>/edit" method="get"><input type="submit" value="Ändra"></form>
+                    <form action="/todos/<%=todo["id"]%>" method="get"><input type="submit" value="Visa"></form>
+                    </aside>
+                </article>
+            <%end%>
+        </article>
+</main>
+<article id="menu">
+    <h2><%=@user["username"]%></h2>
+    <form action="/logout" method="post"><input type="submit" value="Logout"></form>
+
+</article>
+<%end%>

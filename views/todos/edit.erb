@@ -1,0 +1,30 @@
+<%if @todo == nil || @user == nil%>
+<h2>This todo is either not created or you might not have permissions to edit it</h2>
+<%else%>
+    <article id="selected">
+    <h2>Redigera todo:n <%=@todo["name"]%>!</h2>
+    <form action="/todos/<%=@todo["id"]%>/update" method="post">
+    <input type="hidden" name="public" value="0">
+    <input type="hidden" name="klar" value="0">
+    <br>
+    <label>Todo's Namn <input type="input" name="name" value="<%=@todo["name"] %>"> av <%=@user["username"]%></label>
+    <br>
+    <label>Beskrivning <input type="input" name="desc" value="<%=@todo["desc"]%>"></label> 
+    <br>
+    <label>Kategori: <select name="cata" id="cata">
+        <%@catagories.each do |cat|%>
+            <option <%= cat["id"] == @todo["c_id"] ? "selected": "" %> value="<%=cat["id"]%>"><%=cat["name"]%></option>  
+        <%end%>  
+        </select>
+    </label>
+    <br>
+    <label> Klar?: <input type="checkbox" id="comp" name="comp" value="1" <%=@todo["comp"] == 1 ? "checked" : "" %> /></label>
+    <br>
+    <label> Public?: <input type="checkbox" id="public" name="public" value="1" <%=@todo["public"] == 1 ? "checked" : "" %>/></label>
+    <br>
+    <input type="submit" id="submit" value="Uppdatera!">
+    </form>
+        
+</article>
+<%end%>
+

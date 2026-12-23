@@ -1,0 +1,14 @@
+<h2>Din Varukorg!</h2>
+<%if @logedIn != true%>
+<h3>Logga in för att se in Varukorg</h3>
+<%else%>
+<ul>
+    <% @cart.each do |fruit|%>
+    <li>
+        <a href="http://localhost:9292/fruits/<%=fruit["fruit"]%>"> <%= fruit["name"]%>  </a> 
+        <form action="/cart/<%=fruit["id"]%>/delete" method="post"><input type="submit" value="remove"></form>
+    </li>
+    </li>
+    <%end%>
+</ul>
+<%end%>

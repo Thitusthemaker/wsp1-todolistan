@@ -7,6 +7,16 @@
     <link rel="stylesheet" type="text/css" href="/style.css">
 </head>
 <body>
+  <nav>
+    <%if @logedIn%>
+      <p>Välkomen <a href="/me"><%=@user["username"]%></a>!</p>
+      
+    <%else%>
+      <a href="/login">Log in</a>
+    <%end%>
+    <a href="/todos">Todos</a>
+    <a href="/catagories">Catagories</a>
+    </nav>
   <%= yield %>
 </body>
 </html>

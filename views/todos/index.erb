@@ -1,34 +1,68 @@
 <%# <img src="/img/glhf.png"> %>
-
-<article id="todos">
+<main>
     <h2>Todo's:</h2>
-
-    <%@todos.each do |todo|%>
-        <article class="todo">
-            <h5><%=todo["c_name"]%> </h5>
-            <h3><%= todo["name"]%></h3> 
-            <h6>by <%=todo["creator_name"]%></h6>
-            <h4><%= todo["desc"]%></h4>
-            <form action="/418" method="get"><input type="submit" value="Complete"></form>
+    <% @sortedtodos.keys.each do |catagory| %>
+        <%if catagory == "Avklarade"%>
+            <%next%>
+        <%end%>
+        <h3><%=catagory%></h3>
+        <article class="todos">
+            <% @sortedtodos[catagory].each do |todo|%>
+                <article class="todo">
+                    <h5><a href="/todos/<%=todo["id"]%>" ><%= todo["c_name"]%></a></h5>
+                    <h3><%= todo["name"]%></h3> 
+                    <h6>by <%=todo["creator_name"]%></h6>
+                    <h4><%= todo["desc"]%></h4>
+                    <aside class="buttons">
+                    <form action="/todos/<%=todo["id"]%>/finish" method="post"><input type="submit" value="Färdig!"></form>
+                    <form action="/todos/<%=todo["id"]%>/delete" method="post"><input type="submit" value="Radera"></form>
+                    <form action="/todos/<%=todo["id"]%>/edit" method="get"><input type="submit" value="Ändra"></form>
+                    <form action="/todos/<%=todo["id"]%>" method="get"><input type="submit" value="Visa"></form>
+                    </aside>
+                </article>
+            <%end%>
         </article>
     <%end%>
-</article>
+    <h3>Avklarade</h3>
+        <article id="done" class="todos klara">
+            <% @done.each do |todo|%>
+                <article class="todo">
+                    <h5><a href="/todos/<%=todo["id"]%>" ><%= todo["c_name"]%></a></h5>
+                    <h3><%= todo["name"]%></h3> 
+                    <h6>by <%=todo["creator_name"]%></h6>
+                    <h4><%= todo["desc"]%></h4>
+                    <aside class="buttons">
+                    <form action="/todos/<%=todo["id"]%>/unfinish" method="post"><input type="submit" value="Ofärdig?"></form>
+                    <form action="/todos/<%=todo["id"]%>/delete" method="post"><input type="submit" value="Radera"></form>
+                    <form action="/todos/<%=todo["id"]%>/edit" method="get"><input type="submit" value="Ändra"></form>
+                    <form action="/todos/<%=todo["id"]%>" method="get"><input type="submit" value="Visa"></form>
+                    </aside>
+                </article>
+            <%end%>
+        </article>
+</main>
 
 <article id="menu">
-    <h2>Skapa en ny todo!</h2>
-    <form action="/418" method="get">
-    <select name="kategori" id="cata">
-        <option value="<%=%>">Volvo</option>
-    </select>
-        <%# <input type="select" value="Buy a gripen!"> %>
-    <h5><%=todo["c_name"]%> </h5>
-
-    <label>Todo's Name</label>
-    <br>
-    <input type="input" value="Buy a gripen!">
-    <br>
-    <h5>by <%=@user["name"]%></h5>
-    <br>
-    <input type="input" value="Buy a gripen!">
-    </form>
+    <%if @logedIn == true%>
+        <h2>Skapa en ny todo!</h2>
+        <form action="/todos" method="post">
+            <input type="hidden" name="public" value="0">
+            <label>Todo's Namn: <input type="input" name="name" value="Namn!"> av <%=@user["username"]%></label>
+            <br>
+            <label>Beskrivning: <input type="input" name="desc" value="Ex. Köp exotic butter!"></label> 
+            <br>
+            <label>Kategori: <select name="cata" id="cata">
+                <%@catagories.each do |cat|%>
+                    <option value="<%=cat["id"]%>"><%=cat["name"]%></option>
+                <%end%>  
+                </select>
+            </label>
+            <br>
+            <label> Public?: <input type="checkbox" id="public" name="public" value="1" /></label>
+            <br>
+            <input type="submit" id="submit" value="Skapa!"/>
+        </form>
+    <%else%>
+        <h2> Logga in för att skapa todos</h2>
+        <%end%>
 </article>
